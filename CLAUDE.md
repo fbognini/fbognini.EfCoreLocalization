@@ -1,12 +1,12 @@
 # fbognini.EfCoreLocalization
 
-Shared conventions live in the `vendor/claude-rules` submodule. Run `git submodule update --init` after cloning, or `git clone --recurse-submodules`.
+Shared conventions live in the `vendor/conventions` submodule. Run `git submodule update --init` after cloning, or `git clone --recurse-submodules`.
 
-@vendor/claude-rules/rules/comments.md
-@vendor/claude-rules/rules/csharp.md
-@vendor/claude-rules/rules/git.md
-@vendor/claude-rules/rules/javascript.md
-@vendor/claude-rules/rules/testing.md
+@vendor/conventions/rules/comments.md
+@vendor/conventions/rules/csharp.md
+@vendor/conventions/rules/git.md
+@vendor/conventions/rules/javascript.md
+@vendor/conventions/rules/testing.md
 
 ## Solution layout
 

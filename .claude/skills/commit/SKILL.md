@@ -39,7 +39,7 @@ This repository works directly on `master`: there is no branch policy and no pul
 
    Grouping is per change, not per file: an unrelated change often hides inside a file that otherwise belongs to one group — a `PackageReference` bump in a `.csproj` full of real changes, a stray option on `DashboardOptions`. When that happens, revert that specific edit, commit the coherent group, then re-apply it and commit it on its own.
 
-   The `vendor/claude-rules` submodule pointer is its own change. Never let a moved submodule commit ride along with unrelated work, and never stage it unless the bump is deliberate.
+   The `vendor/conventions` submodule pointer is its own change. Never let a moved submodule commit ride along with unrelated work, and never stage it unless the bump is deliberate.
 
    These packages ship on NuGet, so a change to a public signature is breaking for consumers. When a group changes public API, say so in the commit body.
 
@@ -50,7 +50,7 @@ This repository works directly on `master`: there is no branch policy and no pul
      - Direct and concise (1 line summary, optional body if needed)
      - Descriptive of WHAT changed and WHY (not HOW)
      - Using imperative mood ("Add", "Fix", "Refactor", "Remove", "Update")
-   - Do NOT add any `Co-Authored-By` trailer or any other AI reference — see `vendor/claude-rules/rules/git.md`
+   - Do NOT add any `Co-Authored-By` trailer or any other AI reference — see `vendor/conventions/rules/git.md`
    - Do NOT add an issue reference: this repository does not link commits to issues
    - Use a HEREDOC when the message has a body:
      ```
