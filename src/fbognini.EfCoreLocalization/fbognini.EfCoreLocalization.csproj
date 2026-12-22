@@ -2,32 +2,23 @@
 
 	<PropertyGroup>
 		<PackageId>fbognini.EfCoreLocalization</PackageId>
-		<TargetFrameworks>net8.0</TargetFrameworks>
-		<Version>0.2.0</Version>
-		<Authors>Francesco Bognini</Authors>
-		<Company />
 		<Description>A flexible, database-driven localization provider for ASP.NET Core using Entity Framework Core</Description>
-		<PackageReadmeFile>README.md</PackageReadmeFile>
-		<PackageLicenseFile>LICENSE</PackageLicenseFile>
-		<PackageProjectUrl>https://github.com/fbognini/fbognini.EfCoreLocalization</PackageProjectUrl>
-		<RepositoryUrl>https://github.com/fbognini/fbognini.EfCoreLocalization</RepositoryUrl>
-		<RepositoryType>git</RepositoryType>
 		<PackageTags>localization;efcore;entity-framework;aspnetcore;dashboard;i18n;translations;database localization;</PackageTags>
-		<Nullable>enable</Nullable>
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="fbognini.Core" Version="11.3.2" />
-		<PackageReference Include="Microsoft.AspNetCore.Localization" Version="2.3.0" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.0" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.0" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.0" />
-		<PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="8.0.0" />
+		<FrameworkReference Include="Microsoft.AspNetCore.App" />
 	</ItemGroup>
 
 	<ItemGroup>
-		<None Include="..\..\LICENSE" Pack="true" PackagePath="" />
-		<None Include="..\..\README.md" Pack="true" PackagePath="" />
+		<PackageReference Include="fbognini.Core" Version="12.1.0" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="$(ExtensionsVersion)" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="$(ExtensionsVersion)" />
+	</ItemGroup>
+
+	<!-- Microsoft.Data.SqlClient pulls Microsoft.Bcl.Cryptography 10.0.2 through Microsoft.IdentityModel, affected by CVE-2026-128145 up to 10.0.15. -->
+	<ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
+		<PackageReference Include="Microsoft.Bcl.Cryptography" Version="$(ExtensionsVersion)" />
 	</ItemGroup>
 
 	<ItemGroup>

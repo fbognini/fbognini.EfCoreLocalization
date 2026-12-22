@@ -18,14 +18,14 @@ Shared conventions live in the `vendor/conventions` submodule. Run `git submodul
 | `sample/SampleWebApp` | Razor Pages host used to try the packages end to end. |
 | `tests/fbognini.EfCoreLocalization.Tests` | xUnit suite over a SQLite in-memory database. |
 
-Everything targets `net8.0` and ships as NuGet packages, so a change to a public signature is a breaking change for consumers.
+Everything targets `net8.0` and `net10.0`, set in `Directory.Build.props` together with the package version and `ExtensionsVersion`, the version Microsoft packages follow on each framework. The libraries ship as NuGet packages, so a change to a public signature is a breaking change for consumers.
 
 ## Commands
 
 ```bash
 dotnet build fbognini.EfCoreLocalization.sln
 dotnet test tests/fbognini.EfCoreLocalization.Tests
-dotnet run --project sample/SampleWebApp
+dotnet run --project sample/SampleWebApp --framework net10.0
 ```
 
 ## Dashboard assets
